@@ -1,0 +1,99 @@
+#projects {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+  margin-top: 30px;
+  overflow: hidden;
+}
+
+#projects h1#para {
+  font-size: 4vmax;
+  background: linear-gradient(to right, rgb(66, 180, 205), white);
+  background-clip: text;
+  color: transparent;
+  text-align: center;
+  width: 100%;
+  margin-top: 90px;
+}
+
+.slider {
+  width: 90%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+  background-color: rgb(17, 20, 23);
+  padding: 20px;
+  border-radius: 12px;
+}
+
+#projects .card {
+  width: 100%;
+  height: 180px;
+  background-color: rgb(26, 26, 31);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-shadow: 2px 2px 10px black, 2px 2px 20px black;
+  border-radius: 12px;
+  transition: all 0.5s;
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+}
+
+#projects .card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: all 0.5s;
+  transform: translateY(100%);
+}
+
+#projects .card:hover img {
+  transform: translateY(-10%);
+  opacity: 0.15;
+}
+
+#projects .card h1 {
+  background: linear-gradient(to right, rgb(205, 140, 66), #505051);
+  background-clip: text;
+  color: transparent;
+  font-size: 24px;
+  z-index: 3;
+}
+
+#projects .hovercard {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(to top, rgba(88, 204, 227, 0.893), rgba(12, 17, 20, 0.724));
+  opacity: 0;
+  transition: all 0.5s;
+  backdrop-filter: blur(6px);
+  z-index: 2;
+}
+
+#projects .card:hover .hovercard {
+  opacity: 1;
+}
+
+@media (max-width: 750px) {
+  .slider {
+    grid-template-columns: 1fr;
+  }
+  #projects .card {
+    height: 160px;
+  }
+}
+
+#projects a {
+  text-decoration: none;
+}
